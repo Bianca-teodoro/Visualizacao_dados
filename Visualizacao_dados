@@ -1,0 +1,88 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+df = pd.read_csv(r'C:\Users\Dell\Documents\Python\ecommerce_estatistica.csv')
+print(df.columns.tolist())
+pd.set_option('display.max_columns', None)
+print(df.head(20))
+
+df.columns = df.columns.str.strip()
+
+# Histograma
+valores = np.random.normal(loc=50, scale=10, size=1000)
+
+plt.figure(figsize=(6, 4))
+sns.histplot(valores, bins=30, color='#03fcd3')
+plt.title('Material X temporada')
+plt.xlabel("Material_freq")
+plt.ylabel("Temporada")
+plt.tight_layout()
+plt.show()
+
+# Dispersão
+
+plt.figure(figsize=(10, 6))
+plt.scatter(df['Desconto'], df['Qtd_Vendidos'], color='#2d43b3', alpha=0.5)
+plt.title('Quantidade de vendas X descontos')
+plt.xlabel('Desconto')
+plt.ylabel('Quantidade de vendas')
+plt.show()
+
+# Calor
+
+cor = df[['Qtd_Vendidos_Cod', 'Material_Cod']].corr()
+
+sns.heatmap(cor, annot=True, cmap='viridis')
+plt.title('Material X quantidade de vendas')
+plt.show()
+
+# Barra
+
+categorias = np.random.choice(["Macacão Roupa De Apicultor Completa Proteção Contra Abelhas", "Kit 2 Cuecas Boxer Lupo Basic Microfibra Sem Costura Box", "Macacão Apicultor Roupa Proteção Abelha Com Máscara + Brinde", "Kit 10 Cuecas Lupo Boxer Masculinas Atacado Box 523 Algodão"], size=200)
+contagem = df["Título"].value_counts()
+
+produtos_mais_vendidos = df['Título'].value_counts().head(4).index.tolist()
+
+df_filtrado = df[df['Título'].isin(produtos_mais_vendidos)]
+
+notas_medias = df_filtrado.groupby('Título')['Nota_MinMax'].mean().sort_values()
+
+plt.barh(notas_medias.index, notas_medias.values)
+plt.xlabel('Nota_MinMax')
+plt.ylabel('Título')
+plt.title('Notas MinMax dos 4 Produtos mais Vendidos')
+plt.tight_layout()
+plt.show()
+
+# Pizza
+categorias = np.random.choice(["Masculino", "Feminino", "Sem gênero"], size=100)
+df = pd.DataFrame({"categoria": categorias})
+contagem = df["categoria"].value_counts()
+
+plt.figure(figsize=(6, 6))
+plt.pie(contagem, labels=contagem.index, autopct="%1.1f%%", startangle=90)
+plt.title("Porcentagem de venda por gênero")
+plt.tight_layout()
+plt.show()
+
+# Densidade
+df = pd.read_csv(r'C:\Users\Dell\Documents\Python\ecommerce_estatistica.csv')
+print(df.columns.tolist())
+sns.kdeplot(df['Preço'], shade=True)
+plt.title('Distribuição de preço')
+plt.xlabel('Preço')
+plt.ylabel('Densidade')
+plt.show()
+
+# Regressão
+x = np.random.rand(100) * 10
+y = 2.5 * x + np.random.randn(100) * 5
+df = pd.DataFrame({'Preço': x, 'Desconto': y})
+
+plt.figure(figsize=(6, 4))
+sns.regplot(data=df, x="Preço", y="Desconto", line_kws={"color": "#960018"})
+plt.title("Gráfico de Regressão")
+plt.tight_layout()
+plt.show()
