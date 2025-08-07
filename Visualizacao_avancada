@@ -1,0 +1,19 @@
+# Cria app
+app = Dash(__name__)
+
+def cria_app(df):
+  app.layout = html.Div([
+    dcc.Graph(figure=fig1),
+    dcc.Graph(figure=fig2),
+    dcc.Graph(figure=fig3),
+    dcc.Graph(figure=fig4),
+    dcc.Graph(figure=fig5),
+    dcc.Graph(figure=fig6),
+    dcc.Graph(figure=fig7)
+  ])
+
+# Define layout ANTES de rodar o app
+cria_app(df)
+
+# Executa app
+app.run_server(debug=True, port=8050)
